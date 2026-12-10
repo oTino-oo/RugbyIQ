@@ -4,9 +4,9 @@
 
 FR1 - Allow the coach to add a player with a unique ID.
 
-FR2 - Allow the coach to search for a player using their ID or name.
+FR2 - Allow the coach to search for a player using their ID.
 
-FR3 - Allow the coach to update a player's availability and rating.
+FR3 - Allow the coach to update a player's availability and position.
 
 FR4 - Allow the coach to remove a player from the squad.
 
@@ -14,13 +14,13 @@ FR5 - Generate a proposed starting XV using registered players.
 
 FR6 - Display the proposed team and show any positions that cannot be filled.
 
-FR7 - Save generated team selections in the selection history.
+FR7 - Check player availability.
 
-FR8 - Allow the coach to view previous team selections.
+FR8 - Allow the coach to search for player in selected team.
 
-FR9 - Allow the coach to search for a previous selection.
+FR9 - Prevent a player being selected more than once.
 
-FR10 - Allow the coach to remove a previous selection.
+FR10 - Display selected team and show any positions that are empty.
 
 ## Non-Functional Requirements
 
@@ -45,10 +45,10 @@ NFR8 - Header and source files should be kept separate.
 Current idea
 
 Tree:
-- To manage registered players.
+- To manage registered players using unique IDs.
   
 Linked List:
-- To store previous team selections.
+- To store the references to the players selected for the starting 15.
 
 ## Selection Rules
 
