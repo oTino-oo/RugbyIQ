@@ -123,7 +123,25 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Coach.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Person.cpp" />
+    <ClCompile Include="PlayerLink.cpp" />
+    <ClCompile Include="RugbyIQ.cpp" />
+    <ClCompile Include="RugbyIQException.cpp" />
+    <ClCompile Include="RugbyPlayer.cpp" />
+    <ClCompile Include="SquadTree.cpp" />
+    <ClCompile Include="TeamList.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Coach.h" />
+    <ClInclude Include="Person.h" />
+    <ClInclude Include="PlayerLink.h" />
+    <ClInclude Include="RugbyIQ.h" />
+    <ClInclude Include="RugbyIQException.h" />
+    <ClInclude Include="RugbyPlayer.h" />
+    <ClInclude Include="SquadTree.h" />
+    <ClInclude Include="TeamList.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
