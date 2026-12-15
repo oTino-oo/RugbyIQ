@@ -69,3 +69,31 @@ void SquadTree::Insert(RugbyPlayer *player) {
         }
     }
 }
+
+// Display tree from root
+void SquadTree::DisplayInOrder() {
+    DisplayInOrder(root); // Call method starting at root node
+}
+
+// Display players in ascending id order
+void SquadTree::DisplayInOrder(RugbyPlayer *current) {
+    if (current != 0) { // Check that the current node is not empty
+        DisplayInOrder(current->leftChild);  // Travel and display the left subtree first
+        current->Display();                  // Display the current player's details
+        DisplayInOrder(current->rightChild); // Travel and display the right subtree last
+    }
+}
+
+// Deletes all player nodes
+void SquadTree::Clear(RugbyPlayer *current) {
+    if (current != 0) { // Check that current node is not empty before deleting
+        Clear(current->leftChild);  // Travel and delete all nodes in the left subtree first
+        Clear(current->rightChild); // Travel and delete all nodes in the right subtree second
+        delete current;             // Delete current parent node after child nodes are freed
+    }
+}
+
+// Destructor, releases all dynamically allocated players in tree
+SquadTree::~SquadTree() {
+    Clear(root); // Delete every player node in tree starting at the root
+}
