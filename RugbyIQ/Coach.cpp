@@ -15,14 +15,14 @@ void Coach::Display() {
 void Coach::selectPlayer(int id, int position, SquadTree& tree, TeamList& team) {
     
     // Find player in SquadTree by id
-    RugbyPlayer* player = tree.Find(id);
+    RugbyPlayer *player = tree.Find(id);
 
     // does player exists?
     if (player == 0) {
         throw RugbyIQException();
     }
 
-    // is position between 1 - 15?
+    // is position between (1 - 15)?
     if (position < 1 || position > 15) {
         throw RugbyIQException();
     }
@@ -48,6 +48,6 @@ void Coach::selectPlayer(int id, int position, SquadTree& tree, TeamList& team) 
     }
 
     // create new PlayerLink, then insert into TeamList
-    PlayerLink* newLink = new PlayerLink(player);
+    PlayerLink *newLink = new PlayerLink(player);
     team.Insert(newLink);
 }

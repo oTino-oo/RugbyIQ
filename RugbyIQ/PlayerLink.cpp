@@ -2,7 +2,7 @@
 
 // initialises link with a player pointer
 PlayerLink::PlayerLink(RugbyPlayer *player) {
-    this->data = data; // store player pointer in data
+    this->data = player; // store player pointer in data
     next = 0;      // set next link pointer to 0
 }
 

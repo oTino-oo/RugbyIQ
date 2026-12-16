@@ -34,7 +34,7 @@ PlayerLink *TeamList::Find(int id) {
 
     PlayerLink *current = first; // travelling from the first link in the list
 
-    while (current->GetData() == 0 or current->GetData()->getID() != id) { // Loop while the player pointer is null or id does not match
+    while (current->GetData() == 0 || current->GetData()->getID() != id) { // Loop while the player pointer is null or id does not match
         if (current->next == 0) { // Check if current reached end of list
             return 0; // Return 0 if no matching player was found
         }
@@ -55,7 +55,7 @@ PlayerLink *TeamList::FindPosition(int position) {
 
     PlayerLink *current = first; // travel from the first link in the list
 
-    while (current->GetData() == 0 or current->GetData()->getPosition() != position) { // Loop while the player pointer is null or the position does not match
+    while (current->GetData() == 0 || current->GetData()->getPosition() != position) { // Loop while the player pointer is null or the position does not match
         if (current->next == 0) { // Check if current reached end of list
             return 0; // Return 0 no player in that position was found
         }
@@ -77,7 +77,7 @@ PlayerLink *TeamList::Delete(int id) {
     PlayerLink *current = first;  // current starts at first link in list
     PlayerLink *previous = first; // used to keep track of link 
 
-    while (current->GetData() == 0 or current->GetData()->getID() != id) { // Loop while the player pointer is null or the id does not match
+    while (current->GetData() == 0 || current->GetData()->getID() != id) { // Loop while the player pointer is null or the id does not match
         if (current->next == 0) { // Check if current reached end of list
             return 0; // Return 0 if no matching player was found
         }

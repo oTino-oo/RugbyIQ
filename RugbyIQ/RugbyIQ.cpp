@@ -19,6 +19,7 @@ void RugbyIQ::displayMenu() {
     cout << "7. Remove selected player" << endl;
     cout << "8. Display selected team" << endl;
     cout << "9. Exit" << endl;
+    cout << "================================" << endl;
     cout << "Enter choice : "; 
 }
 
@@ -30,6 +31,7 @@ void RugbyIQ::run() {
         displayMenu();
         cin >> choice;
 
+        // clear invalid input, ignore rest
         if (cin.eof()) {
             break;
         }
@@ -43,7 +45,9 @@ void RugbyIQ::run() {
 
         try {
             switch (choice) {
+				// Menu Handling
             case 1: {
+				// Register player
                 int id, position;
                 string name;
                 bool available;
@@ -81,12 +85,13 @@ void RugbyIQ::run() {
                     throw RugbyIQException();
                 }
 
-                RugbyPlayer* newPlayer = new RugbyPlayer(id, name, position, available);
+                RugbyPlayer *newPlayer = new RugbyPlayer(id, name, position, available);
                 tree.Insert(newPlayer);
                 cout << "Player registered." << endl;
                 break;
             }
             case 2: {
+				// Search registered player
                 int id;
                 cout << "Enter Player ID : ";
                 if (!(cin >> id)) {
@@ -95,7 +100,7 @@ void RugbyIQ::run() {
                     throw RugbyIQException();
                 }
 
-                RugbyPlayer* player = tree.Find(id);
+                RugbyPlayer *player = tree.Find(id);
                 if (player == 0) {
                     throw RugbyIQException();
                 }
@@ -103,6 +108,7 @@ void RugbyIQ::run() {
                 break;
             }
             case 3: {
+				// Update player details
                 int id, position;
                 bool available;
 
@@ -142,10 +148,12 @@ void RugbyIQ::run() {
                 break;
             }
             case 4: {
+				// Display squad
                 tree.DisplayInOrder();
                 break;
             }
             case 5: {
+				// Select player
                 int id, position;
                 cout << "Enter Player ID : ";
                 if (!(cin >> id)) {
@@ -166,6 +174,7 @@ void RugbyIQ::run() {
                 break;
             }
             case 6: {
+				// Search selected player
                 int id;
                 cout << "Enter Player ID : ";
                 if (!(cin >> id)) {
@@ -174,7 +183,7 @@ void RugbyIQ::run() {
                     throw RugbyIQException();
                 }
 
-                PlayerLink* link = team.Find(id);
+                PlayerLink *link = team.Find(id);
                 if (link == 0) {
                     throw RugbyIQException();
                 }
@@ -182,6 +191,7 @@ void RugbyIQ::run() {
                 break;
             }
             case 7: {
+				// Remove selected player
                 int id;
                 cout << "Enter Player ID : ";
                 if (!(cin >> id)) {
@@ -190,7 +200,7 @@ void RugbyIQ::run() {
                     throw RugbyIQException();
                 }
 
-                PlayerLink* removed = team.Delete(id);
+                PlayerLink *removed = team.Delete(id);
                 if (removed == 0) {
                     throw RugbyIQException();
                 }
@@ -200,10 +210,12 @@ void RugbyIQ::run() {
                 break;
             }
             case 8: {
+				// Display selected team
                 team.Display();
                 break;
             }
             case 9: {
+				// Exit
                 cout << "Exiting..." << endl;
                 break;
             }
@@ -213,7 +225,7 @@ void RugbyIQ::run() {
             }
             }
         }
-        catch (RugbyIQException&e) {
+        catch (RugbyIQException &e) {
             cout << e.what() << endl;
         }
     }
