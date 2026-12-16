@@ -63,6 +63,10 @@ void RugbyIQ::run() {
                 cout << "Enter Player Name : ";
                 getline(cin, name);
 
+                if (name.empty()) {
+                    throw RugbyIQException();
+                }
+
                 cout << "Enter Position (1-15) : ";
                 if (!(cin >> position) || position < 1 || position > 15) {
                     cin.clear();
@@ -209,7 +213,7 @@ void RugbyIQ::run() {
             }
             }
         }
-        catch (RugbyIQException& e) {
+        catch (RugbyIQException&e) {
             cout << e.what() << endl;
         }
     }
